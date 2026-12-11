@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Smart Brus – smarte brusautomater med KI</title>
+<meta name="description" content="Brusautomat med KI uten leie eller kjøpspris. Full service for fabrikker, kontor, lager og treningssentre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a0f;--bg2:#141821;--line:#232a3a;--blue:#2563ff;--cyan:#00d9ff;--green:#b8ff35;--orange:#ff7a18;--red:#ff334e;--ink:#fff;--mute:#a3adc2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(2.7rem,7.5vw,5.4rem);font-weight:800}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:800;line-height:1.2}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.25rem}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:20;background:rgba(8,10,15,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo i{width:.85rem;height:.85rem;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+nav{display:flex;align-items:center;gap:1.4rem}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:.95rem;transition:color .2s}
+nav a:hover{color:#fff}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem "Instrument Sans",sans-serif;color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 30px -10px var(--blue);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--cyan)}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
+.btn.ghost{background:transparent;border:1.5px solid #3a4560;box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan)}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.hero::before{width:520px;height:520px;background:var(--blue);top:-120px;right:-80px}
+.hero::after{width:380px;height:380px;background:var(--red);bottom:-120px;left:-100px;opacity:.22}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-top:3.5rem;padding-bottom:5rem}
+.lead{font-size:1.2rem;color:var(--mute);margin:1.5rem 0 2rem;max-width:34rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.trust{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.2rem;color:var(--mute);font-size:.95rem}
+.trust b{display:block;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem}
+.mwrap{display:flex;justify-content:center;position:relative}
+.mwrap svg.m{width:min(100%,360px);height:auto;filter:drop-shadow(0 30px 60px rgba(37,99,255,.45))}
+@media (prefers-reduced-motion:no-preference){
+ .mwrap svg.m{animation:float 6s ease-in-out infinite}
+ @keyframes float{50%{transform:translateY(-8px)}}
+ .in{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+ @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+ .js .rv.on{opacity:1;transform:none}
+}
+section{padding:5rem 0}
+.alt{background:var(--bg2)}
+.intro{max-width:38rem;margin-bottom:2.8rem}
+.intro p{color:var(--mute);margin-top:1rem}
+.eyebrow{color:var(--cyan);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;display:block}
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.screen{background:#05070b;border:1px solid var(--line);border-radius:1.4rem;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;min-height:21rem;box-shadow:0 0 60px -20px var(--cyan)}
+.hi{color:var(--mute);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:transparent;color:#fff;border:1.5px solid #2e3850;border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--cyan)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#080a0f}
+.answer{background:var(--bg2);border-radius:.9rem;padding:1.1rem;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.4rem;min-height:9rem}
+.answer b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;color:var(--green);line-height:1.15}
+.answer span{color:var(--mute);font-size:.95rem}
+/* products */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{--c:var(--blue);position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:1.5rem;padding:1.4rem;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--c)}
+.card .art{height:150px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:1rem}
+.card .art::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--c);filter:blur(45px);opacity:.45;transition:opacity .3s}
+.card:hover .art::before{opacity:.75}
+.card .art svg{position:relative;height:130px;width:auto;transition:transform .3s}
+.card:hover .art svg{transform:scale(1.08) rotate(-4deg)}
+.card p{color:var(--mute);font-size:.95rem;margin-top:.5rem}
+.card h3{color:var(--c)}
+/* tech */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:1rem;padding:1.2rem}
+.steps li.plan{border-top-color:var(--orange);border-style:dashed;border-top-style:solid}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:rgba(37,99,255,.18);color:var(--cyan);font-weight:600;margin-bottom:.8rem}
+.steps p{color:var(--mute);font-size:.92rem;margin:.4rem 0 .8rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.2rem .6rem;border-radius:999px}
+.ok{background:rgba(184,255,53,.14);color:var(--green)}.pl{background:rgba(255,122,24,.16);color:var(--orange)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;color:var(--mute);font-size:.92rem;align-items:center}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.feat>div{background:var(--bg2);border:1px solid var(--line);border-radius:1.2rem;padding:1.5rem;transition:border-color .3s}
+.feat>div:hover{border-color:var(--cyan)}
+.feat p{color:var(--mute);margin-top:.5rem}
+.places{display:flex;flex-wrap:wrap;gap:.6rem}
+.places span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font-weight:600;transition:border-color .2s,color .2s}
+.places span:hover{border-color:var(--green);color:var(--green)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:1.5rem;padding:1.6rem}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input,textarea,select{font:inherit;padding:.8rem .95rem;border-radius:.7rem;border:1.5px solid #2e3850;background:var(--bg);color:#fff}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);outline:0}
+textarea{min-height:6.5rem;resize:vertical}
+#ok{display:none;background:rgba(184,255,53,.14);color:var(--green);padding:1rem;border-radius:.7rem;font-weight:600}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .hero .wrap,.demo,.contact,.feat{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ nav a:not(.btn){display:none}
+ section{padding:3.5rem 0}
+}
+@media (max-width:420px){.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="can" viewBox="0 0 36 56"><rect x="4" y="6" width="28" height="46" rx="8" fill="currentColor"/><rect x="8" y="2" width="20" height="6" rx="2" fill="#d5dbe8"/><rect x="4" y="25" width="28" height="11" fill="#fff" opacity=".2"/><rect x="9" y="12" width="4" height="34" rx="2" fill="#fff" opacity=".35"/></symbol>
+<symbol id="bottle" viewBox="0 0 36 56"><rect x="14" y="1" width="8" height="6" rx="2" fill="#d5dbe8"/><path d="M14 7h8v7c6 4 8 8 8 14v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V28c0-6 2-10 8-14z" fill="currentColor"/><rect x="6" y="28" width="24" height="12" fill="#fff" opacity=".22"/><rect x="10" y="20" width="3" height="28" rx="1.5" fill="#fff" opacity=".35"/></symbol>
+<symbol id="bag" viewBox="0 0 36 56"><path d="M5 4h26l-2 48H7z" fill="currentColor"/><path d="M5 4h26v5H5zM6 49h24v3H6z" fill="#fff" opacity=".28"/><circle cx="18" cy="28" r="8" fill="#fff" opacity=".25"/></symbol>
+</defs></svg>
+
+<header><div class="wrap">
+ <a class="logo" href="#"><i></i>Smart Brus</a>
+ <nav><a href="#produkter">Produkter</a><a href="#teknologi">Teknologi</a><a href="#fullservice">Full service</a><a href="#hvor">Hvor</a><a class="btn sm" href="#kontakt">Kontakt oss</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow in">Smarte brusautomater med KI</span>
+  <h1 class="in d1">Brusautomaten som <span class="grad">forstår</span> hva du vil ha.</h1>
+  <p class="lead in d2">Vi leverer, fyller på og vedlikeholder moderne brusautomater med innebygd KI, uten leie eller kjøpspris, der folk har vanskelig for å få tak i brus, mat og småting.</p>
+  <div class="cta in d3"><a class="btn" href="#kontakt">Få en automat uten leie eller kjøpspris</a><a class="btn ghost" href="#teknologi">Se hvordan den fungerer</a></div>
+  <div class="trust in d3"><div><b>Ingen leie</b>eller kjøpspris</div><div><b>Full service</b>påfylling og vedlikehold</div><div><b>KI</b>enkel å bruke</div></div>
+ </div>
+ <div class="mwrap in d2">
+  <svg class="m" viewBox="0 0 300 440" role="img" aria-label="Smart brusautomat fylt med fargerike drikker" width="360" height="528">
+   <rect x="4" y="4" width="292" height="420" rx="26" fill="#141821" stroke="#2a3350" stroke-width="2"/>
+   <rect x="18" y="20" width="204" height="340" rx="14" fill="#05070b" stroke="#2a3350"/>
+   <g>
+    <use href="#can" x="30" y="32" width="36" height="56" style="color:#ff334e"/><use href="#can" x="74" y="32" width="36" height="56" style="color:#ff334e"/><use href="#can" x="118" y="32" width="36" height="56" style="color:#2563ff"/><use href="#can" x="162" y="32" width="36" height="56" style="color:#2563ff"/>
+    <use href="#can" x="30" y="108" width="36" height="56" style="color:#b8ff35"/><use href="#can" x="74" y="108" width="36" height="56" style="color:#b8ff35"/><use href="#can" x="118" y="108" width="36" height="56" style="color:#ff7a18"/><use href="#can" x="162" y="108" width="36" height="56" style="color:#00d9ff"/>
+    <use href="#bottle" x="30" y="184" width="36" height="56" style="color:#00d9ff"/><use href="#bottle" x="74" y="184" width="36" height="56" style="color:#00d9ff"/><use href="#bottle" x="118" y="184" width="36" height="56" style="color:#ff7a18"/><use href="#bottle" x="162" y="184" width="36" height="56" style="color:#ff334e"/>
+    <use href="#bag" x="30" y="260" width="36" height="56" style="color:#ff7a18"/><use href="#bag" x="74" y="260" width="36" height="56" style="color:#ff334e"/><use href="#bag" x="118" y="260" width="36" height="56" style="color:#b8ff35"/><use href="#bag" x="162" y="260" width="36" height="56" style="color:#2563ff"/>
+   </g>
+   <g stroke="#2a3350" stroke-width="3"><path d="M26 94h188M26 170h188M26 246h188M26 322h188"/></g>
+   <rect x="234" y="30" width="48" height="84" rx="8" fill="#05070b" stroke="#00d9ff"/>
+   <circle cx="258" cy="56" r="9" fill="none" stroke="#00d9ff" stroke-width="2"/><path d="M254 56l3 3 5-6" stroke="#b8ff35" stroke-width="2" fill="none"/>
+   <rect x="242" y="80" width="32" height="4" rx="2" fill="#2563ff"/><rect x="242" y="92" width="22" height="4" rx="2" fill="#2563ff" opacity=".5"/>
+   <g fill="#2a3350"><circle cx="246" cy="140" r="5"/><circle cx="258" cy="140" r="5"/><circle cx="270" cy="140" r="5"/><circle cx="246" cy="156" r="5"/><circle cx="258" cy="156" r="5"/><circle cx="270" cy="156" r="5"/></g>
+   <rect x="18" y="374" width="204" height="36" rx="10" fill="#05070b" stroke="#2a3350"/>
+  </svg>
+ </div>
+</div></div>
+
+<section class="alt"><div class="wrap demo">
+ <div class="rv"><span class="eyebrow">Prøv selv</span><h2>Si hva du er sugen på. KI-en foreslår.</h2><p style="color:var(--mute);margin-top:1rem">Ingen lange menyer og ingen gjetting. Automaten snakker det språket du bruker.</p></div>
+ <div class="screen rv" aria-label="Demo av brusautomatens skjerm">
+  <div class="hi">Hei! Hva har du lyst på akkurat nå?</div>
+  <div class="chips" role="group" aria-label="Prøv selv">
+   <button class="chip" aria-pressed="false" data-k="0">Noe kaldt uten sukker</button>
+   <button class="chip" aria-pressed="false" data-k="1">Jeg trenger energi</button>
+   <button class="chip" aria-pressed="false" data-k="2">Noe å tygge på</button>
+   <button class="chip" aria-pressed="false" data-k="3">Noe til barna</button>
+  </div>
+  <div class="answer" aria-live="polite" id="ans"><span>Trykk på et av valgene over, så ser du hvordan KI-en svarer.</span></div>
+ </div>
+</div></section>
+
+<section id="produkter"><div class="wrap">
+ <div class="intro rv"><span class="eyebrow">Produkter</span><h2>Noe for enhver tørst og sult</h2><p>Sortimentet tilpasser vi til stedet ditt og folkene som bruker det.</p></div>
+ <div class="grid4">
+  <article class="card rv" style="--c:var(--orange)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff7a18"><use href="#can"/></svg></div><h3>Energidrikker</h3><p>Raskt påfyll for lange skift og harde økter.</p></article>
+  <article class="card rv" style="--c:var(--red)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff334e"><use href="#can"/></svg></div><h3>Brus</h3><p>Klassikerne på boks, iskalde og klare.</p></article>
+  <article class="card rv" style="--c:var(--cyan)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#00d9ff"><use href="#bottle"/></svg></div><h3>Vann</h3><p>Smaksatt og uten smak, for dem som vil ha noe lettere.</p></article>
+  <article class="card rv" style="--c:var(--green)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#b8ff35"><use href="#bag"/></svg></div><h3>Snacks</h3><p>Noe å bite i mellom slagene, fra nøtter til sjokolade.</p></article>
+ </div>
+</div></section>
+
+<section class="alt" id="teknologi"><div class="wrap">
+ <div class="intro rv"><span class="eyebrow">Smart teknologi</span><h2>Fem steg fra tørst til fornøyd</h2><p>Slik er kundereisen bygget. Merkene viser hva som virker i dag og hva som kommer.</p></div>
+ <ol class="steps">
+  <li class="rv"><h3>Godkjenn betaling</h3><p>Kunden godkjenner betaling før noe annet skjer.</p><span class="tag ok">Implementert</span></li>
+  <li class="rv"><h3>Lås opp automaten</h3><p>Etter godkjenning låses automaten opp.</p><span class="tag ok">Implementert</span></li>
+  <li class="rv"><h3>Velg drikke eller snacks</h3><p>Kunden tar det hen vil ha.</p><span class="tag ok">Implementert</span></li>
+  <li class="plan rv"><h3>KI gjenkjenner varene</h3><p>KI-en ser hva som er tatt ut.</p><span class="tag pl">Planlagt</span></li>
+  <li class="plan rv"><h3>Automatisk betaling</h3><p>Riktig beløp trekkes uten ekstra trykk.</p><span class="tag pl">Planlagt</span></li>
+ </ol>
+ <div class="legend"><span class="tag ok">Implementert</span> virker i dag <span class="tag pl">Planlagt</span> under utvikling</div>
+ <p class="rv" style="margin-top:1.5rem;color:var(--mute);max-width:40rem"><b style="color:#fff">Trenger du ikke KI?</b> Vi tilbyr også brusautomater uten innebygd KI. Si fra i skjemaet nederst hvilken du ønsker.</p>
+</div></section>
+
+<section id="fullservice"><div class="wrap">
+ <div class="intro rv"><span class="eyebrow">Full service</span><h2>Ingen kostnader til automat, påfylling eller service</h2><p>Du trenger ikke kjøpe, fylle på eller reparere noe selv. Du stiller med plassen og betaler bare for vanlig strøm og internett til automaten. Vi tar oss av resten.</p></div>
+ <div class="feat">
+  <div class="rv"><h3>Automat og installasjon</h3><p>Vi leverer og setter opp automaten hos deg.</p></div>
+  <div class="rv"><h3>Påfylling</h3><p>Vi fyller på drikke, snacks og mat jevnlig, slik at den aldri står tom.</p></div>
+  <div class="rv"><h3>Overvåking</h3><p>Vi følger med på lager og salg, så vi vet hva som må fylles på og når.</p></div>
+  <div class="rv"><h3>Service og vedlikehold</h3><p>Går noe galt, rydder vi opp. Du slipper å ta kontakt med flere leverandører.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="hvor"><div class="wrap">
+ <div class="intro rv"><span class="eyebrow">For bedrifter</span><h2>Der det ikke er lett å få tak i noe</h2><p>Fabrikker, kontor, lager og treningssentre: vi plasserer automaten der folk er, men butikken er langt unna.</p></div>
+ <div class="places rv"><span>Fabrikker</span><span>Kontor og bedrifter</span><span>Lager</span><span>Treningssentre</span><span>Butikker</span><span>Verksteder</span><span>Idrettsanlegg</span><span>Avsidesliggende steder</span></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+ <div class="rv"><span class="eyebrow">Kontakt</span><h2>Vil du ha en automat?</h2><p style="color:var(--mute);margin-top:1rem">Fortell oss litt om stedet ditt, så tar vi kontakt med et forslag. Har du en automat fra oss som trenger service, kan du skrive til oss på e-post nederst på siden.</p></div>
+ <div class="box rv"><form id="f">
+  <label>Navn eller firmanavn<input name="n" required autocomplete="name"></label>
+  <label>E-post eller telefon<input name="e" required autocomplete="email"></label>
+  <label>Hvor mange ansatte har dere?<select name="a" required><option value="" disabled selected>Velg antall</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>101–250</option><option>Over 250</option></select></label>
+  <label>Hvor skal automaten stå?<textarea name="m"></textarea></label>
+  <button class="btn" type="submit">Send forespørsel</button>
+  <div id="ok" role="status">E-postprogrammet ditt åpnes med meldingen ferdig utfylt. Trykk send der, så kommer den til oss. Åpnet det seg ikke? Send til smartbrus.vending.norge@gmail.com.</div>
+  <p style="color:var(--mute);font-size:.92rem">Du kan også skrive direkte til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a></p>
+ </form></div>
+</div></section>
+</main>
+<div class="wrap"><footer><p><b style="color:#fff">Kontakt og kundeservice:</b> Har du et spørsmål, eller problemer med service på en automat? Skriv til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>, så svarer vi deg på e-post.</p><p style="margin-top:.8rem">© Smart Brus. Smarte brusautomater med KI.</p></footer></div>
+
+<script>
+document.documentElement.classList.add("js");
+var A=[["Cola uten sukker eller sitrusvann","Iskaldt og uten sukker. Mest populært i dag."],["Energidrikk, eller kaffe på boks","Raskt påfyll. Vil du ha mindre koffein, finnes det alternativer."],["Nøtteblanding eller tyggegummi","Noe å bite i som ikke tar lang tid."],["Eplejuice og en liten kjeks","Lite sukker, passe porsjon, og barna blir fornøyde."]];
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");var a=A[+b.dataset.k],el=document.getElementById("ans");el.innerHTML="";
+ var t=document.createElement("span");t.textContent="Jeg foreslår:";var s=document.createElement("b");s.textContent=a[0];var d=document.createElement("span");d.textContent=a[1];
+ el.appendChild(t);el.appendChild(s);el.appendChild(d)})});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=this.elements;var body="Navn/firma: "+f.n.value+"\nKontakt: "+f.e.value+"\nAntall ansatte: "+f.a.value+"\nPlassering: "+f.m.value;var a=document.createElement("a");a.href="mailto:smartbrus.vending.norge@gmail.com?subject="+encodeURIComponent("Forespørsel om brusautomat")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();document.getElementById("ok").style.display="block"});
+var r=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});r.forEach(function(x){o.observe(x)})}else{r.forEach(function(x){x.classList.add("on")})}
+</script>
+</body>
+</html>
