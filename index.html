@@ -6,16 +6,13 @@
 <meta name="color-scheme" content="dark">
 <title>Smart Brus – smarte brusautomater med KI</title>
 <meta name="description" content="Brusautomat med KI uten leie eller kjøpspris. Full service for fabrikker, kontor, lager og treningssentre.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#080a0f;--bg2:#141821;--line:#232a3a;--blue:#2563ff;--cyan:#00d9ff;--green:#b8ff35;--orange:#ff7a18;--red:#ff334e;--ink:#fff;--mute:#a3adc2;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.05}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;margin:0;letter-spacing:-.025em;line-height:1.05}
 h1{font-size:clamp(2.7rem,7.5vw,5.4rem);font-weight:800}
 h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800}
 h3{font-size:1.25rem;font-weight:800;line-height:1.2}
@@ -25,12 +22,12 @@ p{margin:0}a{color:inherit}
 .grad{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
 header{position:sticky;top:0;z-index:20;background:rgba(8,10,15,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
 .logo i{width:.85rem;height:.85rem;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
 nav{display:flex;align-items:center;gap:1.4rem}
 nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:.95rem;transition:color .2s}
 nav a:hover{color:#fff}
-.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem "Instrument Sans",sans-serif;color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 30px -10px var(--blue);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 30px -10px var(--blue);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--cyan)}
 .btn:active{transform:scale(.97)}
 .btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
@@ -45,7 +42,7 @@ nav a:hover{color:#fff}
 .lead{font-size:1.2rem;color:var(--mute);margin:1.5rem 0 2rem;max-width:34rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap}
 .trust{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.2rem;color:var(--mute);font-size:.95rem}
-.trust b{display:block;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem}
+.trust b{display:block;color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-size:1.3rem}
 .mwrap{display:flex;justify-content:center;position:relative}
 .mwrap svg.m{width:min(100%,360px);height:auto;filter:drop-shadow(0 30px 60px rgba(37,99,255,.45))}
 @media (prefers-reduced-motion:no-preference){
@@ -70,7 +67,7 @@ section{padding:5rem 0}
 .chip:hover{border-color:var(--cyan)}
 .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#080a0f}
 .answer{background:var(--bg2);border-radius:.9rem;padding:1.1rem;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.4rem;min-height:9rem}
-.answer b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;color:var(--green);line-height:1.15}
+.answer b{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-size:1.5rem;color:var(--green);line-height:1.15}
 .answer span{color:var(--mute);font-size:.95rem}
 /* products */
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
@@ -163,14 +160,13 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 </div></div>
 
 <section class="alt"><div class="wrap demo">
- <div class="rv"><span class="eyebrow">Prøv selv</span><h2>Si hva du er sugen på. KI-en foreslår.</h2><p style="color:var(--mute);margin-top:1rem">Ingen lange menyer og ingen gjetting. Automaten snakker det språket du bruker.</p></div>
+ <div class="rv"><span class="eyebrow">Prøv selv</span><h2>Si hva du er sugen på. KI-en foreslår.</h2><p style="color:var(--mute);margin-top:1rem">Ingen lange menyer og ingen gjetting. Dette er et eksempel på hvordan skjermen kan svare. Demoen bruker ferdige svar for å vise ideen, og er ikke den ferdige løsningen.</p></div>
  <div class="screen rv" aria-label="Demo av brusautomatens skjerm">
   <div class="hi">Hei! Hva har du lyst på akkurat nå?</div>
   <div class="chips" role="group" aria-label="Prøv selv">
    <button class="chip" aria-pressed="false" data-k="0">Noe kaldt uten sukker</button>
    <button class="chip" aria-pressed="false" data-k="1">Jeg trenger energi</button>
    <button class="chip" aria-pressed="false" data-k="2">Noe å tygge på</button>
-   <button class="chip" aria-pressed="false" data-k="3">Noe til barna</button>
   </div>
   <div class="answer" aria-live="polite" id="ans"><span>Trykk på et av valgene over, så ser du hvordan KI-en svarer.</span></div>
  </div>
@@ -179,7 +175,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 <section id="produkter"><div class="wrap">
  <div class="intro rv"><span class="eyebrow">Produkter</span><h2>Noe for enhver tørst og sult</h2><p>Sortimentet tilpasser vi til stedet ditt og folkene som bruker det.</p></div>
  <div class="grid4">
-  <article class="card rv" style="--c:var(--orange)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff7a18"><use href="#can"/></svg></div><h3>Energidrikker</h3><p>Raskt påfyll for lange skift og harde økter.</p></article>
+  <article class="card rv" style="--c:var(--orange)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff7a18"><use href="#can"/></svg></div><h3>Energidrikker</h3><p>Raskt påfyll for lange skift og harde økter. Selges bare til personer over 16 år.</p></article>
   <article class="card rv" style="--c:var(--red)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff334e"><use href="#can"/></svg></div><h3>Brus</h3><p>Klassikerne på boks, iskalde og klare.</p></article>
   <article class="card rv" style="--c:var(--cyan)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#00d9ff"><use href="#bottle"/></svg></div><h3>Vann</h3><p>Smaksatt og uten smak, for dem som vil ha noe lettere.</p></article>
   <article class="card rv" style="--c:var(--green)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#b8ff35"><use href="#bag"/></svg></div><h3>Snacks</h3><p>Noe å bite i mellom slagene, fra nøtter til sjokolade.</p></article>
@@ -223,15 +219,21 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
   <label>Hvor skal automaten stå?<textarea name="m"></textarea></label>
   <button class="btn" type="submit">Send forespørsel</button>
   <div id="ok" role="status">E-postprogrammet ditt åpnes med meldingen ferdig utfylt. Trykk send der, så kommer den til oss. Åpnet det seg ikke? Send til smartbrus.vending.norge@gmail.com.</div>
+  <p style="color:var(--mute);font-size:.92rem">Opplysningene du sender brukes bare til å svare på henvendelsen din. Se personvern nederst på siden.</p>
   <p style="color:var(--mute);font-size:.92rem">Du kan også skrive direkte til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a></p>
  </form></div>
 </div></section>
 </main>
-<div class="wrap"><footer><p><b style="color:#fff">Kontakt og kundeservice:</b> Har du et spørsmål, eller problemer med service på en automat? Skriv til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>, så svarer vi deg på e-post.</p><p style="margin-top:.8rem">© Smart Brus. Smarte brusautomater med KI.</p></footer></div>
+<div class="wrap"><footer><p><b style="color:#fff">Kontakt og kundeservice:</b> Har du et spørsmål, eller problemer med service på en automat? Skriv til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>, så svarer vi deg på e-post.</p><!-- FYLL INN og fjern kommentartegnene rundt linjen under når foretaket er registrert:
+<p style="margin-top:.8rem">[Firmanavn], org.nr. [organisasjonsnummer], [adresse, postnummer og sted]. [Er / er ikke] merverdiavgiftspliktig.</p>
+-->
+<p style="margin-top:.8rem">© Smart Brus. Smarte brusautomater med KI.</p>
+<details style="margin-top:1rem"><summary style="cursor:pointer;color:#fff">Personvern</summary>
+<p style="margin-top:.6rem">Utkast, må leses gjennom og tilpasses før bruk. Når du sender en henvendelse, får vi navn eller firmanavn, e-post eller telefon, antall ansatte og hvor automaten skal stå. Vi bruker opplysningene bare til å svare deg og lage et tilbud. Vi deler dem ikke med andre, og sletter dem når henvendelsen er behandlet, senest etter 12 måneder hvis det ikke blir en avtale. Du kan be om innsyn, retting eller sletting ved å skrive til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>. Du kan også klage til Datatilsynet.</p></details></footer></div>
 
 <script>
 document.documentElement.classList.add("js");
-var A=[["Cola uten sukker eller sitrusvann","Iskaldt og uten sukker. Mest populært i dag."],["Energidrikk, eller kaffe på boks","Raskt påfyll. Vil du ha mindre koffein, finnes det alternativer."],["Nøtteblanding eller tyggegummi","Noe å bite i som ikke tar lang tid."],["Eplejuice og en liten kjeks","Lite sukker, passe porsjon, og barna blir fornøyde."]];
+var A=[["Cola uten sukker eller sitrusvann","Iskaldt og uten sukker."],["Energidrikk, eller kaffe på boks","Raskt påfyll. Vil du ha mindre koffein, finnes det alternativer."],["Nøtteblanding eller tyggegummi","Noe å bite i som ikke tar lang tid."]];
 document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
  b.setAttribute("aria-pressed","true");var a=A[+b.dataset.k],el=document.getElementById("ans");el.innerHTML="";
