@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%278%27%20fill%3D%27%23080a0f%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%277%27%20fill%3D%27%23ff334e%27/%3E%3C/svg%3E">
 <title>Smart Brus – smarte brusautomater med KI</title>
 <meta name="description" content="Brusautomat med KI uten leie eller kjøpspris. Full service for fabrikker, kontor, lager og treningssentre.">
 <style>
@@ -27,7 +28,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;heigh
 nav{display:flex;align-items:center;gap:1.4rem}
 nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:.95rem;transition:color .2s}
 nav a:hover{color:#fff}
-.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 30px -10px var(--blue);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;text-decoration:none;padding:.9rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:none;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--cyan)}
 .btn:active{transform:scale(.97)}
 .btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
@@ -35,7 +36,7 @@ nav a:hover{color:#fff}
 .btn.ghost:hover{border-color:var(--cyan)}
 /* hero */
 .hero{position:relative;overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none}
 .hero::before{width:520px;height:520px;background:var(--blue);top:-120px;right:-80px}
 .hero::after{width:380px;height:380px;background:var(--red);bottom:-120px;left:-100px;opacity:.22}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-top:3.5rem;padding-bottom:5rem}
@@ -46,7 +47,7 @@ nav a:hover{color:#fff}
 .mwrap{display:flex;justify-content:center;position:relative}
 .mwrap svg.m{width:min(100%,360px);height:auto;filter:drop-shadow(0 30px 60px rgba(37,99,255,.45))}
 @media (prefers-reduced-motion:no-preference){
- .mwrap svg.m{animation:float 6s ease-in-out infinite}
+ .mwrap svg.m{}
  @keyframes float{50%{transform:translateY(-8px)}}
  .in{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -60,7 +61,7 @@ section{padding:5rem 0}
 .eyebrow{color:var(--cyan);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;display:block}
 /* demo */
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.screen{background:#05070b;border:1px solid var(--line);border-radius:1.4rem;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;min-height:21rem;box-shadow:0 0 60px -20px var(--cyan)}
+.screen{background:#05070b;border:1px solid var(--line);border-radius:1.4rem;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;min-height:21rem;box-shadow:none}
 .hi{color:var(--mute);font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chip{background:transparent;color:#fff;border:1.5px solid #2e3850;border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -74,7 +75,7 @@ section{padding:5rem 0}
 .card{--c:var(--blue);position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:1.5rem;padding:1.4rem;overflow:hidden;transition:transform .3s,border-color .3s}
 .card:hover{transform:translateY(-6px);border-color:var(--c)}
 .card .art{height:150px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:1rem}
-.card .art::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--c);filter:blur(45px);opacity:.45;transition:opacity .3s}
+.card .art::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--c);filter:blur(45px);opacity:.3;transition:opacity .3s}
 .card:hover .art::before{opacity:.75}
 .card .art svg{position:relative;height:130px;width:auto;transition:transform .3s}
 .card:hover .art svg{transform:scale(1.08) rotate(-4deg)}
@@ -127,17 +128,18 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 
 <header><div class="wrap">
  <a class="logo" href="#"><i></i>Smart Brus</a>
- <nav><a href="#produkter">Produkter</a><a href="#teknologi">Teknologi</a><a href="#fullservice">Full service</a><a href="#hvor">Hvor</a><a class="btn sm" href="#kontakt">Kontakt oss</a></nav>
+ <nav><a href="#losninger">Løsninger</a><a href="#hvor">Kunder</a><a href="#fullservice">Fordeler</a><a href="#om">Om oss</a><a href="#faq">Spørsmål</a><a class="btn sm" href="#kontakt">Kontakt oss</a></nav>
 </div></header>
 
 <main>
+
 <div class="hero"><div class="wrap">
  <div>
-  <span class="eyebrow in">Smarte brusautomater med KI</span>
-  <h1 class="in d1">Brusautomaten som <span class="grad">forstår</span> hva du vil ha.</h1>
-  <p class="lead in d2">Vi leverer, fyller på og vedlikeholder moderne brusautomater med innebygd KI, uten leie eller kjøpspris, der folk har vanskelig for å få tak i brus, mat og småting.</p>
-  <div class="cta in d3"><a class="btn" href="#kontakt">Få en automat uten leie eller kjøpspris</a><a class="btn ghost" href="#teknologi">Se hvordan den fungerer</a></div>
-  <div class="trust in d3"><div><b>Ingen leie</b>eller kjøpspris</div><div><b>Full service</b>påfylling og vedlikehold</div><div><b>KI</b>enkel å bruke</div></div>
+  <span class="eyebrow in">For bedrifter i Trondheimsområdet</span>
+  <h1 class="in d1">Smarte brusautomater. <span class="grad">Enklere</span> arbeidsdager.</h1>
+  <p class="lead in d2">Vi leverer moderne brus- og snacksautomater til bedrifter i Trondheimsområdet. Vi tar oss av installasjon, varepåfylling og vedlikehold.</p>
+  <div class="cta in d3"><a class="btn" href="#kontakt">Bestill en gratis befaring</a><a class="btn ghost" href="#losninger">Se våre løsninger</a></div>
+  <div class="trust in d3"><div><b>Full service</b>installasjon og vedlikehold</div><div><b>Regelmessig</b>varepåfylling</div><div><b>Kontaktløs</b>betaling</div></div>
  </div>
  <div class="mwrap in d2">
   <svg class="m" viewBox="0 0 300 440" role="img" aria-label="Smart brusautomat fylt med fargerike drikker" width="360" height="528">
@@ -159,8 +161,29 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
  </div>
 </div></div>
 
+<section id="losninger"><div class="wrap"><div class="intro"><span class="eyebrow">Våre løsninger</span><h2>To automater, to nivåer</h2><p>Det som er tilgjengelig i dag, skiller vi tydelig fra det som er planlagt.</p></div><div class="feat">
+<div><h3>Smart Brus Standard</h3><p><span class="tag ok">Tilgjengelig</span></p><p>Tradisjonell brus- og snacksautomat med kontaktløs kortbetaling, vareutvalg tilpasset arbeidsplassen og full service og vedlikehold.</p></div>
+<div><h3>Smart Brus KI</h3><p><span class="tag pl">Under utvikling</span></p><p>Fremtidig løsning med automatisk varegjenkjenning, personlige anbefalinger og planlagt automatisk betaling. Disse funksjonene er ikke i drift ennå.</p></div></div></div></section>
+<section class="alt" id="hvor"><div class="wrap"><div class="intro"><span class="eyebrow">For bedrifter</span><h2>Arbeidsplasser vi passer for</h2></div><div class="places"><span>Fabrikker og industri</span><span>Bussdepoter og transport</span><span>Lager og logistikk</span><span>Kontorer og arbeidsplasser</span><span>Treningssentre</span><span>Verksteder</span></div></div></section>
+<section id="fullservice"><div class="wrap"><div class="intro"><span class="eyebrow">Fordeler</span><h2>Slik hjelper vi bedriften din</h2></div><div class="feat">
+<div><h3>Kostnadsfri utplassering</h3><p>Etter avtale setter vi ut automaten uten leie eller kjøpspris for bedriften.</p></div>
+<div><h3>Full service og vedlikehold</h3><p>Vi tar oss av drift, service og feilretting.</p></div>
+<div><h3>Regelmessig påfylling</h3><p>Vi fyller på varer, så automaten ikke står tom.</p></div>
+<div><h3>Kontaktløs betaling</h3><p>Kundene betaler med kort eller mobil.</p></div>
+<div><h3>Tilpasset vareutvalg</h3><p>Vi setter sammen utvalget sammen med dere.</p></div>
+<div><h3>Fleksible avtaler</h3><p>Vi er åpne for å diskutere kompensasjon eller leie for egnede plasser.</p></div></div>
+<p style="color:var(--mute);margin-top:1.5rem;max-width:42rem">Bedriften stiller med en egnet plass med strøm og nettverk til betalingsløsningen.</p></div></section>
+<section id="produkter"><div class="wrap">
+ <div class="intro rv"><span class="eyebrow">Produkter</span><h2>Noe for enhver tørst og sult</h2><p>Sortimentet tilpasser vi til stedet ditt og folkene som bruker det.</p></div>
+ <div class="grid4">
+  <article class="card rv" style="--c:var(--orange)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff7a18"><use href="#can"/></svg></div><h3>Energidrikker</h3><p>Raskt påfyll for lange skift og harde økter. Selges bare til personer over 16 år.</p></article>
+  <article class="card rv" style="--c:var(--red)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff334e"><use href="#can"/></svg></div><h3>Brus</h3><p>Klassikerne på boks, iskalde og klare.</p></article>
+  <article class="card rv" style="--c:var(--cyan)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#00d9ff"><use href="#bottle"/></svg></div><h3>Vann</h3><p>Smaksatt og uten smak, for dem som vil ha noe lettere.</p></article>
+  <article class="card rv" style="--c:var(--green)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#b8ff35"><use href="#bag"/></svg></div><h3>Snacks</h3><p>Noe å bite i mellom slagene, fra nøtter til sjokolade.</p></article>
+ </div>
+</div></section>
 <section class="alt"><div class="wrap demo">
- <div class="rv"><span class="eyebrow">Prøv selv</span><h2>Si hva du er sugen på. KI-en foreslår.</h2><p style="color:var(--mute);margin-top:1rem">Ingen lange menyer og ingen gjetting. Dette er et eksempel på hvordan skjermen kan svare. Demoen bruker ferdige svar for å vise ideen, og er ikke den ferdige løsningen.</p></div>
+ <div class="rv"><span class="eyebrow">Eksempel på Smart Brus KI</span><h2>Si hva du er sugen på. KI-en foreslår.</h2><p style="color:var(--mute);margin-top:1rem">Ingen lange menyer og ingen gjetting. Dette er et eksempel på hvordan skjermen kan svare. Demoen bruker ferdige svar for å vise ideen, og er ikke den ferdige løsningen.</p></div>
  <div class="screen rv" aria-label="Demo av brusautomatens skjerm">
   <div class="hi">Hei! Hva har du lyst på akkurat nå?</div>
   <div class="chips" role="group" aria-label="Prøv selv">
@@ -171,17 +194,6 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
   <div class="answer" aria-live="polite" id="ans"><span>Trykk på et av valgene over, så ser du hvordan KI-en svarer.</span></div>
  </div>
 </div></section>
-
-<section id="produkter"><div class="wrap">
- <div class="intro rv"><span class="eyebrow">Produkter</span><h2>Noe for enhver tørst og sult</h2><p>Sortimentet tilpasser vi til stedet ditt og folkene som bruker det.</p></div>
- <div class="grid4">
-  <article class="card rv" style="--c:var(--orange)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff7a18"><use href="#can"/></svg></div><h3>Energidrikker</h3><p>Raskt påfyll for lange skift og harde økter. Selges bare til personer over 16 år.</p></article>
-  <article class="card rv" style="--c:var(--red)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#ff334e"><use href="#can"/></svg></div><h3>Brus</h3><p>Klassikerne på boks, iskalde og klare.</p></article>
-  <article class="card rv" style="--c:var(--cyan)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#00d9ff"><use href="#bottle"/></svg></div><h3>Vann</h3><p>Smaksatt og uten smak, for dem som vil ha noe lettere.</p></article>
-  <article class="card rv" style="--c:var(--green)"><div class="art"><svg viewBox="0 0 36 56" aria-hidden="true" style="color:#b8ff35"><use href="#bag"/></svg></div><h3>Snacks</h3><p>Noe å bite i mellom slagene, fra nøtter til sjokolade.</p></article>
- </div>
-</div></section>
-
 <section class="alt" id="teknologi"><div class="wrap">
  <div class="intro rv"><span class="eyebrow">Smart teknologi</span><h2>Fem steg fra tørst til fornøyd</h2><p>Slik er kundereisen bygget. Merkene viser hva som virker i dag og hva som kommer.</p></div>
  <ol class="steps">
@@ -194,25 +206,15 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
  <div class="legend"><span class="tag ok">Implementert</span> virker i dag <span class="tag pl">Planlagt</span> under utvikling</div>
  <p class="rv" style="margin-top:1.5rem;color:var(--mute);max-width:40rem"><b style="color:#fff">Trenger du ikke KI?</b> Vi tilbyr også brusautomater uten innebygd KI. Si fra i skjemaet nederst hvilken du ønsker.</p>
 </div></section>
-
-<section id="fullservice"><div class="wrap">
- <div class="intro rv"><span class="eyebrow">Full service</span><h2>Ingen kostnader til automat, påfylling eller service</h2><p>Du trenger ikke kjøpe, fylle på eller reparere noe selv. Du stiller med plassen og betaler bare for vanlig strøm og internett til automaten. Vi tar oss av resten.</p></div>
- <div class="feat">
-  <div class="rv"><h3>Automat og installasjon</h3><p>Vi leverer og setter opp automaten hos deg.</p></div>
-  <div class="rv"><h3>Påfylling</h3><p>Vi fyller på drikke, snacks og mat jevnlig, slik at den aldri står tom.</p></div>
-  <div class="rv"><h3>Overvåking</h3><p>Vi følger med på lager og salg, så vi vet hva som må fylles på og når.</p></div>
-  <div class="rv"><h3>Service og vedlikehold</h3><p>Går noe galt, rydder vi opp. Du slipper å ta kontakt med flere leverandører.</p></div>
- </div>
-</div></section>
-
-<section class="alt" id="hvor"><div class="wrap">
- <div class="intro rv"><span class="eyebrow">For bedrifter</span><h2>Der det ikke er lett å få tak i noe</h2><p>Fabrikker, kontor, lager og treningssentre: vi plasserer automaten der folk er, men butikken er langt unna.</p></div>
- <div class="places rv"><span>Fabrikker</span><span>Kontor og bedrifter</span><span>Lager</span><span>Treningssentre</span><span>Butikker</span><span>Verksteder</span><span>Idrettsanlegg</span><span>Avsidesliggende steder</span></div>
-</div></section>
-
+<section class="alt" id="om"><div class="wrap"><div class="intro"><span class="eyebrow">Om Smart Brus</span><h2>Lokal, pålitelig og opptatt av enkle løsninger</h2></div><p style="color:var(--mute);max-width:42rem">Smart Brus er et lokalt automatfirma som hjelper bedrifter med å gjøre hverdagen litt enklere. Vi satser på praktiske løsninger, moderne teknologi og gode kunderelasjoner.</p>
+<p style="margin-top:1rem">E-post: <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a></p>
+<!-- FYLL INN og fjern kommentartegnene når opplysningene finnes:
+<p>Kontaktperson: [navn]. Telefon: [nummer]. Org.nr.: [organisasjonsnummer].</p> --></div></section>
+<section id="faq"><div class="wrap"><div class="intro"><span class="eyebrow">Spørsmål og svar</span><h2>Ofte stilte spørsmål</h2></div><div class="feat" style="grid-template-columns:1fr"><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hva koster det å få en brusautomat?</summary><p style="color:var(--mute);margin-top:.6rem">Utplassering er kostnadsfri etter avtale. Bedriften stiller med plass, strøm og nettverk.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvem står for varepåfylling?</summary><p style="color:var(--mute);margin-top:.6rem">Det gjør Smart Brus, regelmessig og etter behov.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvem har ansvar for vedlikehold?</summary><p style="color:var(--mute);margin-top:.6rem">Vi tar oss av service og vedlikehold av automaten.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Kan vi velge hvilke produkter automaten inneholder?</summary><p style="color:var(--mute);margin-top:.6rem">Ja, vi setter sammen utvalget sammen med dere. Energidrikker selges bare til personer over 16 år.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hva trenger dere fra bedriften?</summary><p style="color:var(--mute);margin-top:.6rem">En egnet plass med strøm og nettverk til betalingsløsningen.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvordan fungerer betalingsløsningen?</summary><p style="color:var(--mute);margin-top:.6rem">Kundene betaler kontaktløst med kort.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Er det mulig å avtale kompensasjon for plassen?</summary><p style="color:var(--mute);margin-top:.6rem">Vi er åpne for å diskutere kompensasjon eller leie for egnede plasser.</p></details></div></div></section>
 <section id="kontakt"><div class="wrap contact">
- <div class="rv"><span class="eyebrow">Kontakt</span><h2>Vil du ha en automat?</h2><p style="color:var(--mute);margin-top:1rem">Fortell oss litt om stedet ditt, så tar vi kontakt med et forslag. Har du en automat fra oss som trenger service, kan du skrive til oss på e-post nederst på siden.</p></div>
+ <div class="rv"><span class="eyebrow">Kontakt</span><h2>Bestill en gratis befaring</h2><p style="color:var(--mute);margin-top:1rem">Fortell oss litt om stedet ditt, så tar vi kontakt med et forslag. Har du en automat fra oss som trenger service, kan du skrive til oss på e-post nederst på siden.</p></div>
  <div class="box rv"><form id="f">
+  <label>Hva ønsker du?<select name="o" required><option>Gratis befaring</option><option>Møte</option><option>Spørsmål</option></select></label>
   <label>Navn eller firmanavn<input name="n" required autocomplete="name"></label>
   <label>E-post eller telefon<input name="e" required autocomplete="email"></label>
   <label>Hvor mange ansatte har dere?<select name="a" required><option value="" disabled selected>Velg antall</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>101–250</option><option>Over 250</option></select></label>
@@ -224,7 +226,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
  </form></div>
 </div></section>
 </main>
-<div class="wrap"><footer><p><b style="color:#fff">Kontakt og kundeservice:</b> Har du et spørsmål, eller problemer med service på en automat? Skriv til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>, så svarer vi deg på e-post.</p><!-- FYLL INN og fjern kommentartegnene rundt linjen under når foretaket er registrert:
+<div class="wrap"><footer><a class="logo" href="#" style="margin-bottom:1rem"><i></i>Smart Brus</a><p><b style="color:#fff">Kontakt og kundeservice:</b> Har du et spørsmål, eller problemer med service på en automat? Skriv til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>, så svarer vi deg på e-post.</p><!-- FYLL INN og fjern kommentartegnene rundt linjen under når foretaket er registrert:
 <p style="margin-top:.8rem">[Firmanavn], org.nr. [organisasjonsnummer], [adresse, postnummer og sted]. [Er / er ikke] merverdiavgiftspliktig.</p>
 -->
 <p style="margin-top:.8rem">© Smart Brus. Smarte brusautomater med KI.</p>
@@ -232,14 +234,14 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 <p style="margin-top:.6rem">Utkast, må leses gjennom og tilpasses før bruk. Når du sender en henvendelse, får vi navn eller firmanavn, e-post eller telefon, antall ansatte og hvor automaten skal stå. Vi bruker opplysningene bare til å svare deg og lage et tilbud. Vi deler dem ikke med andre, og sletter dem når henvendelsen er behandlet, senest etter 12 måneder hvis det ikke blir en avtale. Du kan be om innsyn, retting eller sletting ved å skrive til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>. Du kan også klage til Datatilsynet.</p></details></footer></div>
 
 <script>
-document.documentElement.classList.add("js");
+
 var A=[["Cola uten sukker eller sitrusvann","Iskaldt og uten sukker."],["Energidrikk, eller kaffe på boks","Raskt påfyll. Vil du ha mindre koffein, finnes det alternativer."],["Nøtteblanding eller tyggegummi","Noe å bite i som ikke tar lang tid."]];
 document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
  b.setAttribute("aria-pressed","true");var a=A[+b.dataset.k],el=document.getElementById("ans");el.innerHTML="";
  var t=document.createElement("span");t.textContent="Jeg foreslår:";var s=document.createElement("b");s.textContent=a[0];var d=document.createElement("span");d.textContent=a[1];
  el.appendChild(t);el.appendChild(s);el.appendChild(d)})});
-document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=this.elements;var body="Navn/firma: "+f.n.value+"\nKontakt: "+f.e.value+"\nAntall ansatte: "+f.a.value+"\nPlassering: "+f.m.value;var a=document.createElement("a");a.href="mailto:smartbrus.vending.norge@gmail.com?subject="+encodeURIComponent("Forespørsel om brusautomat")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();document.getElementById("ok").style.display="block"});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=this.elements;var body="Ønsker: "+f.o.value+"\nNavn/firma: "+f.n.value+"\nKontakt: "+f.e.value+"\nAntall ansatte: "+f.a.value+"\nPlassering: "+f.m.value;var a=document.createElement("a");a.href="mailto:smartbrus.vending.norge@gmail.com?subject="+encodeURIComponent("Forespørsel om brusautomat")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();document.getElementById("ok").style.display="block"});
 var r=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});r.forEach(function(x){o.observe(x)})}else{r.forEach(function(x){x.classList.add("on")})}
 </script>
