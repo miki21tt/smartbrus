@@ -106,7 +106,12 @@ label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
 input,textarea,select{font:inherit;padding:.8rem .95rem;border-radius:.7rem;border:1.5px solid #2e3850;background:var(--bg);color:#fff}
 input:focus,textarea:focus,select:focus{border-color:var(--cyan);outline:0}
 textarea{min-height:6.5rem;resize:vertical}
-#ok{display:none;background:rgba(184,255,53,.14);color:var(--green);padding:1rem;border-radius:.7rem;font-weight:600}
+#ok{display:none;padding:1rem;border-radius:.7rem;font-weight:600}
+#ok[data-state="success"]{background:rgba(184,255,53,.14);color:var(--green)}
+#ok[data-state="error"]{background:rgba(255,51,78,.12);color:#ffadb8}
+#ok[data-state="loading"]{background:rgba(37,99,255,.14);color:var(--ink)}
+form .btn:disabled{cursor:wait;opacity:.7;transform:none;box-shadow:none}
+.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.95rem}
 @media (max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
@@ -213,14 +218,18 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 <section id="faq"><div class="wrap"><div class="intro"><span class="eyebrow">Spørsmål og svar</span><h2>Ofte stilte spørsmål</h2></div><div class="feat" style="grid-template-columns:1fr"><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hva koster det å få en brusautomat?</summary><p style="color:var(--mute);margin-top:.6rem">Utplassering er kostnadsfri etter avtale. Bedriften stiller med plass, strøm og nettverk.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvem står for varepåfylling?</summary><p style="color:var(--mute);margin-top:.6rem">Det gjør Smart Brus, regelmessig og etter behov.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvem har ansvar for vedlikehold?</summary><p style="color:var(--mute);margin-top:.6rem">Vi tar oss av service og vedlikehold av automaten.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Kan vi velge hvilke produkter automaten inneholder?</summary><p style="color:var(--mute);margin-top:.6rem">Ja, vi setter sammen utvalget sammen med dere. Energidrikker selges bare til personer over 16 år.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hva trenger dere fra bedriften?</summary><p style="color:var(--mute);margin-top:.6rem">En egnet plass med strøm og nettverk til betalingsløsningen.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Hvordan fungerer betalingsløsningen?</summary><p style="color:var(--mute);margin-top:.6rem">Kundene betaler kontaktløst med kort.</p></details><details style="background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.3rem"><summary style="cursor:pointer;font-weight:600">Er det mulig å avtale kompensasjon for plassen?</summary><p style="color:var(--mute);margin-top:.6rem">Vi er åpne for å diskutere kompensasjon eller leie for egnede plasser.</p></details></div></div></section>
 <section id="kontakt"><div class="wrap contact">
  <div class="rv"><span class="eyebrow">Kontakt</span><h2>Bestill en gratis befaring</h2><p style="color:var(--mute);margin-top:1rem">Fortell oss litt om stedet ditt, så tar vi kontakt med et forslag. Har du en automat fra oss som trenger service, kan du skrive til oss på e-post nederst på siden.</p></div>
- <div class="box rv"><form id="f">
-  <label>Hva ønsker du?<select name="o" required><option>Gratis befaring</option><option>Møte</option><option>Spørsmål</option></select></label>
-  <label>Navn eller firmanavn<input name="n" required autocomplete="name"></label>
-  <label>E-post eller telefon<input name="e" required autocomplete="email"></label>
-  <label>Hvor mange ansatte har dere?<select name="a" required><option value="" disabled selected>Velg antall</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>101–250</option><option>Over 250</option></select></label>
-  <label>Hvor skal automaten stå?<textarea name="m"></textarea></label>
-  <button class="btn" type="submit">Send forespørsel</button>
-  <div id="ok" role="status">E-postprogrammet ditt åpnes med meldingen ferdig utfylt. Trykk send der, så kommer den til oss. Åpnet det seg ikke? Send til smartbrus.vending.norge@gmail.com.</div>
+ <div class="box rv"><!-- Formspree: Smart Brus kontaktskjema -->
+<form id="f" action="https://formspree.io/f/mvkrbowp" method="post">
+  <label>Hva ønsker du?<select name="forespoersel" required><option>Gratis befaring</option><option>Møte</option><option>Spørsmål</option></select></label>
+  <label>Navn eller firmanavn<input name="navn_firma" required autocomplete="organization" maxlength="160"></label>
+  <label>E-post eller telefon<input name="kontakt" required maxlength="160"></label>
+  <label>Hvor mange ansatte har dere?<select name="antall_ansatte" required><option value="" disabled selected>Velg antall</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>101–250</option><option>Over 250</option></select></label>
+  <label>Hvor skal automaten stå?<textarea name="plassering" maxlength="2000"></textarea></label>
+  <input type="hidden" name="_subject" value="Ny forespørsel – Smart Brus">
+  <div class="form-trap" aria-hidden="true"><label>La feltet stå tomt<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn" type="submit" disabled>Send forespørsel</button>
+  <div id="ok" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p>Aktiver JavaScript for å sende skjemaet, eller bruk e-postadressen nedenfor.</p></noscript>
   <p style="color:var(--mute);font-size:.92rem">Opplysningene du sender brukes bare til å svare på henvendelsen din. Se personvern nederst på siden.</p>
   <p style="color:var(--mute);font-size:.92rem">Du kan også skrive direkte til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a></p>
  </form></div>
@@ -231,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);fo
 -->
 <p style="margin-top:.8rem">© Smart Brus. Smarte brusautomater med KI.</p>
 <details style="margin-top:1rem"><summary style="cursor:pointer;color:#fff">Personvern</summary>
-<p style="margin-top:.6rem">Utkast, må leses gjennom og tilpasses før bruk. Når du sender en henvendelse, får vi navn eller firmanavn, e-post eller telefon, antall ansatte og hvor automaten skal stå. Vi bruker opplysningene bare til å svare deg og lage et tilbud. Vi deler dem ikke med andre, og sletter dem når henvendelsen er behandlet, senest etter 12 måneder hvis det ikke blir en avtale. Du kan be om innsyn, retting eller sletting ved å skrive til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>. Du kan også klage til Datatilsynet.</p></details></footer></div>
+<p style="margin-top:.6rem">Utkast, må leses gjennom og tilpasses før bruk. Når du sender en henvendelse, får vi navn eller firmanavn, e-post eller telefon, antall ansatte og hvor automaten skal stå. Vi bruker opplysningene bare til å svare deg og lage et tilbud. Kontaktskjemaet bruker Formspree som ekstern skjematjeneste for å motta og videresende henvendelsen til Smart Brus på e-post. Les <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Formsprees personvernerklæring</a> for informasjon om tjenestens behandling av opplysninger. Vi sletter opplysningene når henvendelsen er behandlet, senest etter 12 måneder hvis det ikke blir en avtale. Du kan be om innsyn, retting eller sletting ved å skrive til <a href="mailto:smartbrus.vending.norge@gmail.com" style="color:var(--cyan)">smartbrus.vending.norge@gmail.com</a>. Du kan også klage til Datatilsynet.</p></details></footer></div>
 
 <script>
 
@@ -241,7 +250,51 @@ document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click
  b.setAttribute("aria-pressed","true");var a=A[+b.dataset.k],el=document.getElementById("ans");el.innerHTML="";
  var t=document.createElement("span");t.textContent="Jeg foreslår:";var s=document.createElement("b");s.textContent=a[0];var d=document.createElement("span");d.textContent=a[1];
  el.appendChild(t);el.appendChild(s);el.appendChild(d)})});
-document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=this.elements;var body="Ønsker: "+f.o.value+"\nNavn/firma: "+f.n.value+"\nKontakt: "+f.e.value+"\nAntall ansatte: "+f.a.value+"\nPlassering: "+f.m.value;var a=document.createElement("a");a.href="mailto:smartbrus.vending.norge@gmail.com?subject="+encodeURIComponent("Forespørsel om brusautomat")+"&body="+encodeURIComponent(body);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();document.getElementById("ok").style.display="block"});
+// Kontaktskjema: sender i bakgrunnen uten å åpne kundens e-postprogram.
+(function(){
+ var form=document.getElementById("f");
+ var button=form.querySelector('button[type="submit"]');
+ var status=document.getElementById("ok");
+ var sending=false;
+ var endpoint=form.getAttribute("action");
+ var configured=/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
+ function show(message,state){
+   status.dataset.state=state;
+   status.textContent=message;
+   status.style.display="block";
+ }
+ button.disabled=false;
+ form.addEventListener("submit",async function(e){
+   e.preventDefault();
+   if(sending || !form.reportValidity()) return;
+   if(!configured){
+     show("Kontaktskjemaet er ikke aktivert ennå. Bruk e-postadressen nedenfor.","error");
+     return;
+   }
+   sending=true;
+   button.disabled=true;
+   button.textContent="Sender…";
+   form.setAttribute("aria-busy","true");
+   show("Sender forespørselen…","loading");
+   var data=new FormData(form);
+   var contact=String(data.get("kontakt")||"").trim();
+   if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) data.set("email",contact);
+   try{
+     var response=await fetch(endpoint,{method:"POST",body:data,headers:{"Accept":"application/json"}});
+     if(!response.ok) throw new Error("Innsending mislyktes");
+     form.reset();
+     show("Takk for din forespørsel! Vi tar kontakt med deg så snart som mulig.","success");
+   }catch(error){
+     show("Noe gikk galt. Vennligst prøv igjen, eller kontakt oss på e-post.","error");
+   }finally{
+     sending=false;
+     button.disabled=false;
+     button.textContent="Send forespørsel";
+     form.removeAttribute("aria-busy");
+   }
+ });
+})();
+
 var r=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});r.forEach(function(x){o.observe(x)})}else{r.forEach(function(x){x.classList.add("on")})}
 </script>
